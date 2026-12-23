@@ -7,6 +7,9 @@ code:
 starts: 2026-12-22
 ends: 2027-01-06
 description: AI tool for 2D game sprites with a $19 Holiday Pack (800 non-expiring credits, one per workspace) through Jan 6, 2027 23:59 UTC
-image:
-logo:
-relation: I built it
+image: https://spriteai.io/og/v2/christmas-sale.jpg
+logo: https://spriteai.io/icons/apple-touch-icon.png
+relation: I built it or work on it
+added: 2026-12-24
+submitter: dongan-beta
+source: #22

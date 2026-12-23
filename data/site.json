@@ -1072,6 +1072,21 @@
    "added": "2026-11-26"
   },
   {
+   "id": "spriteai-io",
+   "name": "SpriteAI.io",
+   "url": "https://spriteai.io/christmas-sale",
+   "section": "christmas",
+   "category": "media",
+   "discount": "15% off first year on Starter/Pro/Studio annual plans",
+   "code": "",
+   "starts": "2026-12-22",
+   "ends": "2027-01-06",
+   "description": "AI tool for 2D game sprites with a $19 Holiday Pack (800 non-expiring credits, one per workspace) through Jan 6, 2027 23:59 UTC",
+   "added": "2026-12-24",
+   "image": "https://spriteai.io/og/v2/christmas-sale.jpg",
+   "logo": "https://spriteai.io/icons/apple-touch-icon.png"
+  },
+  {
    "id": "standard-notes",
    "name": "Standard Notes",
    "url": "https://standardnotes.com/plans",

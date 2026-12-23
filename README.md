@@ -51,7 +51,7 @@ If the list helps you, a star and a share help other developers find it. Your li
 <!-- toc:start -->
 - [Christmas deals](#christmas-deals)
   - [AI tools](#ai-tools) (1)
-  - [AI video, image and voice](#ai-video-image-and-voice) (4)
+  - [AI video, image and voice](#ai-video-image-and-voice) (5)
   - [Developer tools](#developer-tools) (2)
   - [Email](#email) (1)
   - [SEO and marketing](#seo-and-marketing) (1)
@@ -95,6 +95,7 @@ If the list helps you, a star and a share help other developers find it. Your li
 | [3DRoomDesign.ai](https://3droomdesign.ai/pricing?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) | Turn a floor plan into a 3D model or use a room photo to preview different layouts and Christmas decorations with AI | **20% off first month + 10% off first credit pack (excl. Lite)** | 15&nbsp;Dec&nbsp;to&nbsp;27&nbsp;Dec | [Get&nbsp;the&nbsp;deal](https://3droomdesign.ai/pricing?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) |
 | [AI Teleprompter](https://aiteleprompterapp.com/holiday-sale/?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) | Teleprompter app that scrolls your script as you speak, with a floating prompter over other apps and mirror mode | **50% off Pro, first year of annual or lifetime** | 20&nbsp;Nov&nbsp;to&nbsp;1&nbsp;Jan | [Get&nbsp;the&nbsp;deal](https://aiteleprompterapp.com/holiday-sale/?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) |
 | [Image3D](https://image3d.io/christmas-deal/?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) | Turns images and text into 3D models with STL, 3MF, GLB, OBJ and PLY export; pack credits never expire | **60% off the Christmas pack: 8,000 credits for $79** |  | [Get&nbsp;the&nbsp;deal](https://image3d.io/christmas-deal/?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) |
+| [SpriteAI.io](https://spriteai.io/christmas-sale?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) | AI tool for 2D game sprites with a $19 Holiday Pack (800 non-expiring credits, one per workspace) through Jan 6, 2027 23:59 UTC | **15% off first year on Starter/Pro/Studio annual plans** | 22&nbsp;Dec&nbsp;to&nbsp;6&nbsp;Jan | [Get&nbsp;the&nbsp;deal](https://spriteai.io/christmas-sale?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) |
 | [TriTake](https://apps.apple.com/us/app/id6837666594?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) | Record one take in 9:16, 16:9 and 1:1 from a single lens, with a floating teleprompter. Redeem the code in the app: open the paywall and tap Redeem Code | **Lifetime $39.99 to $2.99 with code** with code `TRITAKEPROLIFETIME` | 15&nbsp;Dec&nbsp;to&nbsp;31&nbsp;Dec | [Get&nbsp;the&nbsp;deal](https://apps.apple.com/us/app/id6837666594?utm_source=dev.express&utm_medium=github&utm_campaign=christmas-2026) |
 
 ### Developer tools
