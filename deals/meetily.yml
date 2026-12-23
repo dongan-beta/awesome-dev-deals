@@ -6,7 +6,10 @@ discount: 45% off Meetily Pro
 code: HOLIDAY2026
 starts: 2026-12-20
 ends: 2027-01-04
-description: Bot-free AI meeting assistant for Mac and Windows that transcribes meetings on your own computer.
-image:
-logo:
-relation: I built it
+description: Bot-free AI meeting assistant for Mac and Windows that transcribes meetings on your own computer
+image: https://meetily.ai/home.png
+logo: https://meetily.ai/icon_512x512@2x.png
+relation: I built it or work on it
+added: 2026-12-23
+submitter: sadeedameen
+source: #21

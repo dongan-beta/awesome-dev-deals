@@ -689,6 +689,21 @@
    "added": "2026-11-26"
   },
   {
+   "id": "meetily",
+   "name": "Meetily",
+   "url": "https://meetily.ai/buy-now",
+   "section": "new-year",
+   "category": "productivity",
+   "discount": "45% off Meetily Pro",
+   "code": "HOLIDAY2026",
+   "starts": "2026-12-20",
+   "ends": "2027-01-04",
+   "description": "Bot-free AI meeting assistant for Mac and Windows that transcribes meetings on your own computer",
+   "added": "2026-12-23",
+   "image": "https://meetily.ai/home.png",
+   "logo": "https://meetily.ai/icon_512x512@2x.png"
+  },
+  {
    "id": "mingcute",
    "name": "MingCute",
    "url": "https://www.mingcute.com/",
