@@ -59,7 +59,7 @@ If the list helps you, a star and a share help other developers find it. Your li
   - [Security](#security) (2)
 - [New Year deals](#new-year-deals)
   - [Hosting and cloud](#hosting-and-cloud) (2)
-  - [Productivity](#productivity) (1)
+  - [Productivity](#productivity) (2)
   - [Mac and desktop apps](#mac-and-desktop-apps-1) (2)
 - [Deals all year](#deals-all-year)
   - [AI tools](#ai-tools-1) (6)
@@ -150,6 +150,7 @@ If the list helps you, a star and a share help other developers find it. Your li
 | Product | What it is | Deal | Dates | Link |
 |---|---|---|---|---|
 | [Koofr](https://koofr.eu/new-year-discount/?utm_source=dev.express&utm_medium=github&utm_campaign=new-year-2027) | Koofr is a secure and reliable EU based cloud storage that respects your privacy. Access via web, desktop, mobile, WebDAV and rclone | **Code NY2027 for a 35% OFF on gift cards 250 GB and larger.** with code `NY2027` | 21&nbsp;Dec&nbsp;to&nbsp;3&nbsp;Jan | [Get&nbsp;the&nbsp;deal](https://koofr.eu/new-year-discount/?utm_source=dev.express&utm_medium=github&utm_campaign=new-year-2027) |
+| [Scrabby](https://apps.apple.com/app/apple-store/id6835217364?pt=129192922&ct=devexpress&mt=8&utm_source=dev.express&utm_medium=github&utm_campaign=new-year-2027) | Private AI transcription that runs entirely on your iPhone, with transcripts that show who said what | **50% off the one-time unlock, no code needed** | 21&nbsp;Dec&nbsp;to&nbsp;10&nbsp;Jan | [Get&nbsp;the&nbsp;deal](https://apps.apple.com/app/apple-store/id6835217364?pt=129192922&ct=devexpress&mt=8&utm_source=dev.express&utm_medium=github&utm_campaign=new-year-2027) |
 
 ### Mac and desktop apps
 

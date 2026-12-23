@@ -974,6 +974,21 @@
    "added": "2026-12-11"
   },
   {
+   "id": "scrabby",
+   "name": "Scrabby",
+   "url": "https://apps.apple.com/app/apple-store/id6835217364?pt=129192922&ct=devexpress&mt=8",
+   "section": "new-year",
+   "category": "productivity",
+   "discount": "50% off the one-time unlock, no code needed",
+   "code": "",
+   "starts": "2026-12-21",
+   "ends": "2027-01-10",
+   "description": "Private AI transcription that runs entirely on your iPhone, with transcripts that show who said what",
+   "added": "2026-12-23",
+   "image": "https://scrabby.app/assets/og.jpg",
+   "logo": "https://scrabby.app/assets/app-icon.png"
+  },
+  {
    "id": "screen-studio",
    "name": "Screen Studio",
    "url": "https://screen.studio/pricing",
