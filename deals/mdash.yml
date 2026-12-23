@@ -9,4 +9,7 @@ ends: 2027-01-10
 description: Turn Markdown into clean, print-ready PDFs, with no LaTeX and no setup
 image: https://usemdash.com/assets/og.png
 logo: https://usemdash.com/assets/mdash-app-icon.png
-relation: I built it
+relation: I built it or work on it
+added: 2026-12-23
+submitter: BusNumber
+source: #19
