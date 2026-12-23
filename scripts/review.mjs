@@ -22,7 +22,7 @@
 // it is ever passed to a shell. Issue text is untrusted in the same way and handled the same way.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { parseDealFile, fieldsFromFile, parseIssueForm, fieldsFromForm, isFormSubmission, review, checkUrl, comment, SITE_URL, sniffImage, MAX_IMAGE_BYTES, MAX_DEAL_FILE_BYTES, DEAL_FILE, CATEGORIES, today } from './lib.mjs';
+import { parseDealFile, fieldsFromFile, parseIssueForm, fieldsFromForm, isFormSubmission, review, reviewUpdate, checkUrl, comment, SITE_URL, sniffImage, MAX_IMAGE_BYTES, MAX_DEAL_FILE_BYTES, DEAL_FILE, CATEGORIES, today } from './lib.mjs';
 import { readDeals, writeDeal } from './deals.mjs';
 
 const root = new URL('..', import.meta.url);
@@ -209,6 +209,9 @@ async function checkLive(action, deal, cleared) {
 // With neither set, every open submission is reviewed and published in one go (used by hand).
 const STAGE = process.env.REVIEW_STAGE || 'all';
 const ONLY_PR = Number(process.env.REVIEW_PR || 0);
+// What happened to the pull request to start this review run (review.yml passes it): `synchronize`
+// means new commits were pushed.
+const EVENT = process.env.REVIEW_EVENT || '';
 const CHECK_NAME = 'review';   // the job in .github/workflows/review.yml
 
 /** Did the review run for this exact commit pass? The newest run for the commit decides. */
@@ -253,7 +256,33 @@ async function decide() {
     const only = files.length === 1 ? files[0] : null;
     const match = only?.filename.match(DEAL_FILE);
     if (!only) action.reasons.push(`A submission adds one file under \`deals/\` and changes nothing else. This pull request changes ${files.length} files.`);
-    else if (only.status !== 'added') Object.assign(action, { verdict: 'hold', reasons: ['This changes a deal that is already listed, so it needs a person to look at it.'] });
+    else if (only.status !== 'added') {
+      // A change to a listed deal waits for the maintainer, who reads the change and the seller's
+      // page and then adds `maintainer-ok`. That label is the whole check of the change, so it
+      // covers only the commit it was given to: a push afterwards takes the label off again
+      // (below), and the change waits once more. Deleting or renaming a deal file is never done here.
+      const pushed = STAGE === 'review' && EVENT === 'synchronize';
+      if (pushed && has(pr, OK_LABEL)) await gh(`/repos/${REPO}/issues/${pr.number}/labels/${encodeURIComponent(OK_LABEL)}`, { method: 'DELETE' }).catch(() => {});
+      const cleared = has(pr, OK_LABEL) && !pushed;
+      if (!cleared || only.status !== 'modified' || !match || !pr.head.repo) Object.assign(action, { verdict: 'hold', reasons: ['This changes a deal that is already listed, so it needs a person to look at it.'] });
+      else {
+        const got = await gh(`/repos/${pr.head.repo.full_name}/contents/${only.filename}?ref=${pr.head.sha}`);
+        if (!got || got.type !== 'file' || got.size > MAX_DEAL_FILE_BYTES) action.reasons.push('The file is too long. Keep it to the lines in the template.');
+        else {
+          const fields = fieldsFromFile(parseDealFile(Buffer.from(got.content || '', 'base64').toString('utf8')));
+          const result = reviewUpdate(match[1], fields, deals, now);
+          Object.assign(action, { verdict: result.verdict, reasons: result.reasons, name: fields.name });
+          if (result.verdict === 'approve') {
+            await checkLive(action, result.deal, true);
+            if (action.verdict === 'approve') {
+              action.update = true;
+              action.deal = { ...result.deal, categoryName: CATEGORIES.find((c) => c.id === result.deal.category)?.name ?? 'Other' };
+              deals.splice(deals.findIndex((d) => d.id === result.deal.id), 1, result.deal);
+            }
+          }
+        }
+      }
+    }
     else if (!match) action.reasons.push('Name the file after your product, in lowercase letters, digits and dashes, ending in `.yml`: for example `deals/acme-cli.yml`.');
     else if (match[1] === 'your-product') action.reasons.push('Rename the file from `your-product.yml` to your product, for example `acme-cli.yml`.');
     else if (!pr.head.repo) action.reasons.push('The branch this pull request came from no longer exists. Please open a new one.');
@@ -318,7 +347,7 @@ async function merge() {
   for (const a of actions) {
     if (a.verdict !== 'approve' || a.kind !== 'pr') continue;
     try {
-      await gh(`/repos/${REPO}/pulls/${a.number}/merge`, { method: 'PUT', body: { merge_method: 'squash', sha: a.sha, commit_title: `Add ${a.deal.name} (#${a.number})`, commit_message: '' } });
+      await gh(`/repos/${REPO}/pulls/${a.number}/merge`, { method: 'PUT', body: { merge_method: 'squash', sha: a.sha, commit_title: `${a.update ? 'Update' : 'Add'} ${a.deal.name} (#${a.number})`, commit_message: '' } });
       a.merged = true;
       console.log(`#${a.number}: merged`);
     } catch (err) {

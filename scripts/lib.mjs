@@ -406,6 +406,18 @@ export function checkDiscount(text) {
  * Deterministic review of one submission.
  * @returns {{ verdict: 'approve'|'reject'|'needs-info', reasons: string[], deal?: object }}
  */
+/** A change to a deal that is already listed. The same rules as a new deal, except that the deal
+ *  may match itself, and what the list recorded when it was first added (the date, who sent it,
+ *  where from) stays as it was. The caller decides who may ask for this; see review.mjs. */
+export function reviewUpdate(id, fields, existing = [], now = today()) {
+  const was = existing.find((d) => d.id === id);
+  if (!was) return { verdict: 'needs-info', reasons: ['There is no listed deal with this file name to change.'] };
+  const result = review(fields, existing.filter((d) => d.id !== id), now);
+  if (result.verdict !== 'approve') return result;
+  const kept = Object.fromEntries(KEPT_KEYS.filter((k) => was[k]).map((k) => [k, was[k]]));
+  return { ...result, deal: { ...result.deal, id, ...kept } };
+}
+
 export function review(fields, existing = [], now = today()) {
   const reasons = [];
   const f = fields;

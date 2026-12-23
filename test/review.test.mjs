@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSections, currentSection, openSections, status, parseIssueForm, fieldsFromForm, isFormSubmission, parseDealFile, fieldsFromFile, dealFromFile, serializeDeal, DEAL_FILE, DEAL_TEMPLATE, submitUrl, review, checkUrl, clean, md, checkDiscount, comment, sniffImage, utm } from '../scripts/lib.mjs';
+import { parseSections, currentSection, openSections, status, parseIssueForm, fieldsFromForm, isFormSubmission, parseDealFile, fieldsFromFile, dealFromFile, serializeDeal, DEAL_FILE, DEAL_TEMPLATE, submitUrl, review, checkUrl, clean, md, checkDiscount, comment, sniffImage, utm, reviewUpdate } from '../scripts/lib.mjs';
 
 // The tests describe a submission by the old form headings; this writes it as a deal file.
 const KEY = { 'Product name': 'name', 'Deal URL': 'url', Section: 'section', Category: 'category', Discount: 'discount', 'Coupon code': 'code', 'Start date': 'starts', 'End date': 'ends', 'What is it': 'description', 'Your relation to the product': 'relation', 'Image link': 'image', 'Logo link': 'logo' };
@@ -341,4 +341,30 @@ test('finished holidays move to the bottom as deals you missed, newest first', a
   } finally {
     for (const [f, text] of keep) writeFileSync(new URL(f, root), text);
   }
+});
+
+// A change to a deal that is already listed (review.mjs sends it here once the maintainer has agreed).
+const listed = { id: 'acme-cli', name: 'Acme CLI', url: 'https://acme.dev/pricing', section: 'christmas', category: 'dev', discount: '40% off annual plans', added: '2026-12-01', submitter: 'acme-dev', source: '#7', own: true };
+const change = (o, existing = [listed], id = 'acme-cli') => reviewUpdate(id, fieldsFromFile(parseDealFile(body(o))), existing, '2026-12-06');
+test('a listed deal can be changed without tripping over itself', () => {
+  const r = change({ 'Deal URL': 'https://acme.dev/pricing/lifetime', Discount: '50% off annual plans' });
+  assert.equal(r.verdict, 'approve');
+  assert.equal(r.deal.id, 'acme-cli');
+  assert.equal(r.deal.url, 'https://acme.dev/pricing/lifetime');
+  assert.equal(r.deal.discount, '50% off annual plans');
+});
+test('a changed deal keeps its first date, its submitter and its source', () => {
+  const r = change({ Discount: '50% off annual plans' });
+  assert.deepEqual([r.deal.added, r.deal.submitter, r.deal.source, r.deal.own], ['2026-12-01', 'acme-dev', '#7', true]);
+});
+test('a change still has to pass the rules', () => {
+  assert.notEqual(change({ Discount: '' }).verdict, 'approve');
+  assert.equal(change({ 'Deal URL': 'https://bit.ly/acme' }).verdict, 'reject');
+});
+test('a change cannot turn one deal into a copy of another', () => {
+  const other = { id: 'bolt', name: 'Bolt', url: 'https://bolt.example/deal' };
+  assert.equal(change({ 'Deal URL': 'https://bolt.example/deal' }, [listed, other]).verdict, 'reject');
+});
+test('a change to a deal that is not listed is not an update', () => {
+  assert.equal(change({}, [listed], 'nobody').verdict, 'needs-info');
 });

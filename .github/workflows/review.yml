@@ -49,6 +49,7 @@ jobs:
           REVIEW_ACTIONS: ${{ runner.temp }}/review-actions.json
           REVIEW_STAGE: review
           REVIEW_PR: ${{ github.event.pull_request.number }}
+          REVIEW_EVENT: ${{ github.event.action }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/review.mjs decide
       # Labels and replies. This step fails unless the deal was approved, which is what turns
